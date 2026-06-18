@@ -1,43 +1,59 @@
+import { useRef } from "react";
+// 1. Importamos Easing junto con Animated
+import { Animated, Easing } from "react-native";
+import { console } from "react-native";
+
 import ThemedButton from "@/presentation/shared/ThemedButton";
 import ThemedView from "@/presentation/shared/ThemedView";
-import { useRef } from "react";
-// 1. Asegúrense de importar Animated nativamente
-import { Animated } from "react-native"; 
 
 const Animation101Screen = () => {
-  // 2. Valor inicial de la opacidad (0 = invisible)
   const animatedOpacity = useRef(new Animated.Value(0)).current;
+  // 2. Posición inicial: 100px arriba
+  const animatedTop = useRef(new Animated.Value(-100)).current;
 
   const fadeIn = () => {
+    // Animación 1: Aparecer
     Animated.timing(animatedOpacity, {
-      toValue: 1, // Queremos que sea 100% visible
-      duration: 300, // 300 milisegundos
-      useNativeDriver: true, // Aceleración por hardware
-    }).start(); // ¡Crucial para disparar la animación!
+      toValue: 1,
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+
+    // Animación 2: Caer rebotando
+    Animated.timing(animatedTop, {
+      toValue: 0, // Posición final (descanso)
+      duration: 700,
+      useNativeDriver: true,
+      easing: Easing.bounce, // ¡Efecto de rebote! (Prueben también Easing.elastic(3))
+    }).start(); // ¡No olviden el start!
   };
 
   const fadeOut = () => {
     Animated.timing(animatedOpacity, {
-      toValue: 0, // Queremos que vuelva a ser invisible
+      toValue: 0,
       duration: 300,
       useNativeDriver: true,
-    }).start();
+    }).start(() => animatedTop.resetAnimation()); 
+    // 3. Callback: Cuando termine de desaparecer, regresamos la caja a -100px
   };
 
   return (
     <ThemedView margin className="justify-center items-center flex-1">
-      
-      {/* 3. El contenedor animado */}
       <Animated.View
         className="bg-light-secondary dark:bg-dark-secondary rounded-xl"
         style={{
           width: 150,
           height: 150,
-          opacity: animatedOpacity, // Vinculamos nuestro valor aquí
+          opacity: animatedOpacity,
+          // 4. Aplicamos el movimiento visual sin romper el Layout
+          transform: [
+            {
+              translateY: animatedTop,
+            },
+          ],
         }}
       />
 
-      {/* 4. Conectamos los botones a nuestras funciones */}
       <ThemedButton className="my-5" onPress={fadeIn}>
         Fade In
       </ThemedButton>
@@ -45,7 +61,6 @@ const Animation101Screen = () => {
       <ThemedButton className="my-5" onPress={fadeOut}>
         FadeOut
       </ThemedButton>
-      
     </ThemedView>
   );
 };
