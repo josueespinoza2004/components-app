@@ -1,41 +1,18 @@
-import { useRef } from "react";
-// 1. Importamos Easing junto con Animated
-import { Animated, Easing } from "react-native";
-import { console } from "react-native";
-
+// 1. Importamos nuestro Custom Hook
+import { useAnimation } from "@/hooks/useAnimation";
 import ThemedButton from "@/presentation/shared/ThemedButton";
 import ThemedView from "@/presentation/shared/ThemedView";
+import { Animated, Easing } from "react-native";
 
 const Animation101Screen = () => {
-  const animatedOpacity = useRef(new Animated.Value(0)).current;
-  // 2. Posición inicial: 100px arriba
-  const animatedTop = useRef(new Animated.Value(-100)).current;
-
-  const fadeIn = () => {
-    // Animación 1: Aparecer
-    Animated.timing(animatedOpacity, {
-      toValue: 1,
-      duration: 300,
-      useNativeDriver: true,
-    }).start();
-
-    // Animación 2: Caer rebotando
-    Animated.timing(animatedTop, {
-      toValue: 0, // Posición final (descanso)
-      duration: 700,
-      useNativeDriver: true,
-      easing: Easing.bounce, // ¡Efecto de rebote! (Prueben también Easing.elastic(3))
-    }).start(); // ¡No olviden el start!
-  };
-
-  const fadeOut = () => {
-    Animated.timing(animatedOpacity, {
-      toValue: 0,
-      duration: 300,
-      useNativeDriver: true,
-    }).start(() => animatedTop.resetAnimation()); 
-    // 3. Callback: Cuando termine de desaparecer, regresamos la caja a -100px
-  };
+  // 2. Desestructuramos todo de nuestro hook, ¡qué limpio!
+  const {
+    animatedOpacity,
+    animatedTop,
+    fadeIn,
+    fadeOut,
+    startMovingTopPosition,
+  } = useAnimation();
 
   return (
     <ThemedView margin className="justify-center items-center flex-1">
@@ -45,7 +22,6 @@ const Animation101Screen = () => {
           width: 150,
           height: 150,
           opacity: animatedOpacity,
-          // 4. Aplicamos el movimiento visual sin romper el Layout
           transform: [
             {
               translateY: animatedTop,
@@ -54,11 +30,26 @@ const Animation101Screen = () => {
         }}
       />
 
-      <ThemedButton className="my-5" onPress={fadeIn}>
+      <ThemedButton
+        className="my-5"
+        onPress={() => {
+          // 3. Aparecemos con valores por defecto
+          fadeIn({});
+          // 4. Movemos la caja indicándole a dónde ir y qué curva usar
+          startMovingTopPosition({
+            toValue: 0, // Posición de descanso
+            easing: Easing.bounce, // El famoso rebote
+            duration: 700,
+          });
+        }}
+      >
         Fade In
       </ThemedButton>
 
-      <ThemedButton className="my-5" onPress={fadeOut}>
+      <ThemedButton 
+        className="my-5" 
+        onPress={() => fadeOut({})} // Desaparecemos con valores por defecto
+      >
         FadeOut
       </ThemedButton>
     </ThemedView>
