@@ -1,7 +1,6 @@
 import { useThemeColor } from "@/hooks/use-theme-color";
 import React from "react";
 import { View, ViewProps } from "react-native";
-import { Text } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 //1. Extendemos las propiedades nativas y agregamos las nuestras
@@ -42,7 +41,7 @@ const ThemedView = ({
       ]}
       className={className}
     >
-      <Text>{children}</Text>
+      {children}
     </View>
   );
 };
