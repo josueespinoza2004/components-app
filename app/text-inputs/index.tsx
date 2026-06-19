@@ -18,7 +18,7 @@ const TextInputsScreen = () => {
 
   return (
     // 1. Contenedor protector del teclado
-    <KeyboardAvoidingView behavior={isIOS ? "height" : undefined}>
+    <KeyboardAvoidingView behavior={isIOS ? "padding" : undefined}>
       {/* 2. Área desplazable */}
       <ScrollView>
         <ThemedView margin className="gap-4">
