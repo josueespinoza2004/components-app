@@ -19,17 +19,15 @@ const TextInputsScreen = () => {
   return (
     // 1. Contenedor protector del teclado
     <KeyboardAvoidingView behavior={isIOS ? "height" : undefined}>
-      
       {/* 2. Área desplazable */}
       <ScrollView>
-        <ThemedView margin>
-          
+        <ThemedView margin className="gap-4">
           {/* Formulario */}
-          <ThemedCard className="mb-5">
+          <ThemedCard>
             <ThemedTextInput
               placeholder="Nombre Completo"
               autoCapitalize="words" // Capitaliza la primera letra de cada palabra
-              autoCorrect={false} 
+              autoCorrect={false}
               onChangeText={(text) => setForm({ ...form, name: text })}
             />
             <ThemedTextInput
@@ -47,11 +45,21 @@ const TextInputsScreen = () => {
           </ThemedCard>
 
           {/* Tarjetas de relleno para forzar el scroll */}
-          <ThemedCard><ThemedText>{JSON.stringify(form, null, 2)}</ThemedText></ThemedCard>
-          <ThemedCard><ThemedText>{JSON.stringify(form, null, 2)}</ThemedText></ThemedCard>
-          <ThemedCard><ThemedText>{JSON.stringify(form, null, 2)}</ThemedText></ThemedCard>
-          <ThemedCard><ThemedText>{JSON.stringify(form, null, 2)}</ThemedText></ThemedCard>
-          <ThemedCard><ThemedText>{JSON.stringify(form, null, 2)}</ThemedText></ThemedCard>
+          <ThemedCard>
+            <ThemedText>{JSON.stringify(form, null, 2)}</ThemedText>
+          </ThemedCard>
+          <ThemedCard>
+            <ThemedText>{JSON.stringify(form, null, 2)}</ThemedText>
+          </ThemedCard>
+          <ThemedCard>
+            <ThemedText>{JSON.stringify(form, null, 2)}</ThemedText>
+          </ThemedCard>
+          <ThemedCard>
+            <ThemedText>{JSON.stringify(form, null, 2)}</ThemedText>
+          </ThemedCard>
+          <ThemedCard>
+            <ThemedText>{JSON.stringify(form, null, 2)}</ThemedText>
+          </ThemedCard>
 
           {/* Input peligroso al final de la pantalla */}
           <ThemedCard>
@@ -62,13 +70,11 @@ const TextInputsScreen = () => {
               onChangeText={(text) => setForm({ ...form, phone: text })}
             />
           </ThemedCard>
-
         </ThemedView>
 
         {/* 3. Espaciador exclusivo para iOS para evitar que el teclado muerda el último input */}
         {isIOS && <View style={{ marginBottom: 100 }} />}
       </ScrollView>
-
     </KeyboardAvoidingView>
   );
 };
